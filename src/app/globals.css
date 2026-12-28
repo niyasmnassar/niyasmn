@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  --background: #030712;
+  --foreground: #ededed;
+  --accent: #00f0ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.ash-letter {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+}
+
+.ash-letter::after {
+  position: absolute;
+  top: 45%;
+  left: 55%;
+  width: 2px;
+  height: 2px;
+  border-radius: 9999px;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ash-reveal[data-visible="true"] .ash-letter {
+  animation: ash-form 850ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+  animation-delay: var(--ash-in-delay);
+}
+
+.ash-reveal[data-visible="true"] .ash-letter::after {
+  animation: ash-spark 650ms ease-out both;
+  animation-delay: var(--ash-in-delay);
+}
+
+.ash-reveal[data-visible="false"] .ash-letter {
+  animation: ash-scatter 600ms ease-in both;
+  animation-delay: var(--ash-out-delay);
+}
+
+.ash-reveal[data-visible="false"] .ash-letter::after {
+  animation: ash-drift 600ms ease-out both;
+  animation-delay: var(--ash-out-delay);
+}
+
+@keyframes ash-form {
+  from {
+    filter: blur(7px);
+    opacity: 0;
+    transform: translate3d(var(--ash-drift-x), var(--ash-drift-y), 0) scale(0.88);
+  }
+
+  65% {
+    filter: blur(1px);
+    opacity: 0.8;
+  }
+
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ash-scatter {
+  to {
+    filter: blur(5px);
+    opacity: 0;
+    transform: translate3d(var(--ash-drift-x), var(--ash-drift-y), 0) scale(0.88);
+  }
+}
+
+@keyframes ash-spark {
+  35% {
+    opacity: 0.8;
+    transform: translate3d(2px, -4px, 0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(5px, -10px, 0);
+  }
+}
+
+@keyframes ash-drift {
+  to {
+    opacity: 0;
+    transform: translate3d(5px, -12px, 0) scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ash-reveal .ash-letter,
+  .ash-reveal .ash-letter::after {
+    animation: none !important;
+    filter: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* Thin scrollbar in the theme colour (follows --accent set by ThemeWrapper) */
+.thin-scroll::-webkit-scrollbar { width: 4px; }
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 9999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Firefox only (Chrome, Edge and Safari use the rules above) */
+@supports not selector(::-webkit-scrollbar) {
+  .thin-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--accent) 55%, transparent) transparent;
+  }
+}
